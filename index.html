@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QH Tech — Landing page concept by Elijah Opeyemi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A concept redesign of the QH Tech landing page by Elijah Opeyemi. Not an official QH Tech page.">
+<style>
+/* VOICE: calm, premium, night-time; peace of mind after sunset.
+   IDEA: one continuous camera move scrubbed by scroll — villa → roof panel → down the cable → wall battery → cells.
+   PICTURE: motion-evened 1920px AVIF image sequence drawn to a canvas, cover-fit.
+   COLOUR and TYPE: QH design system v2 — Night/Dusk, Stone text, QH Green actions. Instrument Serif + Inter.
+   LAYOUT: fixed pill nav; headline in the sky on the left; hero pinned ~5 screens. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--night:#0E1420;--dusk:#182234;--slate:#303E55;--green:#1BAE70;--green-h:#2FC283;--deep:#06752E;--stone:#E9E5DE;--paper:#F6F4F0;--mute:#8A93A6;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--pad:max(5vw,24px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--stone)}
+body{font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.nav{position:fixed;z-index:50;top:16px;left:max(2.5vw,12px);right:max(2.5vw,12px);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 22px;border-radius:999px;background:rgba(14,20,32,.72);border:1px solid rgba(233,229,222,.14);opacity:0;transform:translateY(-12px)}
+.nav .logo{height:40px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:#D7D3CC}
+.nav ul a:hover{color:#fff}
+.nav .r{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500;color:#D7D3CC}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 15px/1 var(--sans);transition:background .25s,border-color .25s}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(3px)}
+.btn.g{background:var(--green);color:var(--night)}.btn.g:hover{background:var(--green-h)}
+.btn.o{border:1.5px solid rgba(233,229,222,.4);color:var(--stone)}.btn.o:hover{border-color:var(--stone)}
+.nav .btn{padding:12px 20px}
+.menu{display:none}
+.hero{position:relative;height:100vh;height:100svh}
+.stage{position:absolute;inset:0;overflow:hidden;background:var(--night)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dim{position:absolute;inset:0;background:var(--night);opacity:0}
+.copy{position:absolute;left:var(--pad);top:18.5vh;max-width:min(700px,90vw)}
+.label{font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#B9BFCC}
+h1{font:400 clamp(44px,6.1vw,88px)/.98 var(--serif);letter-spacing:-.015em;margin:18px 0 26px;color:#fff}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l>span{display:block;transform:translateY(105%)}
+.sub{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:#D7D3CC;max-width:420px;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;transform:translateY(18px)}
+.nh{position:absolute;left:var(--pad);right:var(--pad);bottom:14vh;opacity:0;transform:translateY(40px)}
+.nh h2{font:400 clamp(40px,5.2vw,76px)/1.02 var(--serif);letter-spacing:-.01em;margin:16px 0 18px;color:#fff;max-width:900px;text-wrap:balance}
+.nh p{margin:0;color:#D7D3CC;max-width:520px;font-size:18px}
+.load{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:120px;height:2px;background:rgba(233,229,222,.15);border-radius:2px;overflow:hidden;transition:opacity .6s}
+.load i{display:block;height:100%;width:0;background:var(--green)}
+.wrap{max-width:1200px;margin:0 auto}
+.sec{padding:120px var(--pad)}
+.lab{font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.h2{font:400 clamp(38px,4.2vw,56px)/1.04 var(--serif);letter-spacing:-.01em;margin:16px 0 0;text-wrap:balance}
+.lead{font-size:18px;line-height:1.55;margin:16px 0 0;max-width:560px}
+.light{background:var(--paper);color:var(--night)}.white{background:#fff;color:var(--night)}.dark{background:var(--night);color:var(--stone)}
+.light .lead,.white .lead{color:#52586A}.dark .lead{color:#B9BFCC}.dark .h2{color:#fff}
+.go{font-weight:600;font-size:15px;color:var(--deep);display:inline-flex;gap:8px}.go .ar{transition:transform .25s}.go:hover .ar{transform:translateX(3px)}
+.dark .go{color:var(--green)}
+.btn.d{background:var(--night);color:var(--paper)}.btn.d:hover{background:#1c2638}
+.btn.od{border:1.5px solid rgba(14,20,32,.45);color:var(--night)}.btn.od:hover{border-color:var(--night)}
+/* 02 make */
+.make{padding-top:96px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:end}
+.card{background:var(--stone);border-radius:16px;padding:16px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.card .im{background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:contain}
+.card:nth-child(1) .im{height:200px}.card:nth-child(2) .im{height:250px}.card:nth-child(3) .im{height:300px}.card:nth-child(4) .im{height:350px}
+.card h3{font:600 22px/1.2 var(--sans);margin:8px 0 0}.card p{margin:0 0 6px;color:#52586A;font-size:15px;line-height:1.5}
+/* 03 proof */
+.proof{padding:88px var(--pad)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat+.stat{border-left:1px solid var(--slate);padding-left:32px}
+.stat b{display:block;font:400 clamp(56px,6vw,80px)/1 var(--serif);color:var(--stone);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:15px}
+.certs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:48px;color:var(--mute);font-size:14px;font-weight:500}
+.pill{border:1px solid var(--slate);border-radius:999px;padding:8px 14px;color:var(--stone)}
+/* 04 uses */
+.uses .row{display:grid;grid-template-columns:336px minmax(0,1fr);gap:48px;margin-top:64px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;border-radius:14px;font:500 17px/1 var(--sans);color:#52586A;transition:background .25s,color .25s}
+.tab:hover{background:var(--paper);color:var(--night)}
+.tab[aria-selected=true]{background:var(--night);color:#fff;font-weight:600}
+.tab[aria-selected=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.panel .ph{position:relative;aspect-ratio:816/440;border-radius:20px;overflow:hidden;background:var(--dusk)}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.panel .ph img.on{opacity:1}
+.panel h3{font:600 28px/1.2 var(--sans);margin:28px 0 10px}
+.panel p{color:#52586A;margin:0 0 16px;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chips span{background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.ptxt{transition:opacity .3s}
+/* 05 trust */
+.trust .row{display:grid;grid-template-columns:460px minmax(0,1fr);gap:64px}
+.pts{margin:36px 0}.pt{border-top:1px solid var(--slate);padding:18px 0}
+.pt b{display:block;color:var(--stone);font-size:18px;font-weight:600}.pt span{color:var(--mute);font-size:15px}
+.tph{border-radius:16px;overflow:hidden;aspect-ratio:460/260}.tph img{width:100%;height:100%;object-fit:cover}
+.cap{color:var(--mute);font-size:13px;margin-top:10px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.cert{background:var(--dusk);border:1px solid var(--slate);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.cert b{font:400 40px/1 var(--serif);color:var(--stone)}.cert span{color:var(--mute);font-size:15px}
+/* 06 projects */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.proj .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.proj .ph img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.proj h3{font:600 20px/1.3 var(--sans);margin:18px 0 4px}.proj p{margin:0;color:#52586A;font-size:15px}
+/* 07 offices */
+.ogrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:64px}
+.off{background:var(--paper);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:6px}
+.off b{font:400 34px/1 var(--serif);margin-bottom:6px}.off strong{font-size:15px}.off span{color:#52586A;font-size:14px;line-height:1.5;flex:1}.off .go{margin-top:12px;font-size:14px}
+/* 08 inquiry */
+.inq .row{display:grid;grid-template-columns:440px minmax(0,1fr);gap:80px}
+.contact{display:flex;flex-direction:column;gap:14px;margin:32px 0}
+.contact small{display:block;color:var(--mute);font-size:13px}.contact a{font-size:17px;font-weight:500;color:var(--stone)}
+form{background:var(--dusk);border:1px solid var(--slate);border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}.f.full{grid-column:1/-1}
+.f label{font-size:13px;font-weight:500;color:#B9BFCC}
+.f input,.f select,.f textarea{font:16px/1.4 var(--sans);color:var(--stone);background:var(--night);border:1px solid var(--slate);border-radius:12px;padding:15px 16px;outline:none;transition:border-color .2s}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--green)}
+.f .err{color:#F28B82;font-size:13px;min-height:0}
+form .btn{justify-self:start;border:0;cursor:pointer}
+.done{grid-column:1/-1;text-align:left;padding:20px 0}.done b{display:block;font:400 40px/1.1 var(--serif);color:#fff;margin-bottom:10px}.done span{color:#B9BFCC}
+/* 09 footer */
+footer{background:var(--night);border-top:1px solid var(--slate);padding:64px var(--pad) 40px;color:var(--mute);font-size:14px}
+.ftop{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:32px}
+.ftop img{height:40px;margin-bottom:14px}.ftop h4{color:var(--stone);font-size:14px;margin:0 0 12px}.ftop a{display:block;margin:0 0 10px}.ftop a:hover{color:var(--stone)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--slate);margin-top:48px;padding-top:24px;font-size:13px}
+/* reveal: hidden only when the script runs */
+.js [data-r]{opacity:0;transform:translateY(24px)}
+@media (max-width:1100px){.uses .row,.trust .row,.inq .row{grid-template-columns:minmax(0,1fr)}.ogrid{grid-template-columns:repeat(3,minmax(0,1fr))}.ftop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.nav ul{display:none}.menu{display:inline-flex}.nav .lang{display:none}}
+@media (max-width:760px){
+.copy{isolation:isolate}
+.copy::before{content:"";position:absolute;z-index:-1;left:calc(-1 * var(--pad));top:-20vh;width:100vw;height:calc(100% + 20vh + 16vh);background:linear-gradient(180deg,rgba(14,20,32,.72) 0%,rgba(14,20,32,.62) 62%,rgba(14,20,32,0) 100%);pointer-events:none}
+ .sec{padding:80px var(--pad)}.cards,.pgrid{grid-template-columns:minmax(0,1fr)}.card .im{height:220px!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.stat:nth-child(3){border-left:0;padding-left:0}
+ .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.tab{flex:none;scroll-snap-align:start;height:48px;font-size:15px}
+ .cgrid,.ogrid{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr);padding:24px}
+
+ .copy{top:15vh}
+ .nav .btn.g{display:none}
+}
+@media (prefers-reduced-motion:reduce){.nav,.fade{opacity:1;transform:none}h1 .l>span{transform:none}}
+
+/* glass nav (preview): frosted pill, stays readable over the night hero and the light sections */
+.nav.glass{background:rgba(14,20,32,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.18)}
+.nav.glass{transition:background .35s,border-color .35s,box-shadow .35s}.nav.glass ul,.nav.glass .r,.nav.glass .menu{transition:color .35s,border-color .35s}
+.nav.glass.onlight{background:rgba(246,244,240,.6);border-color:rgba(14,20,32,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(14,20,32,.08)}
+.nav.glass.onlight ul,.nav.glass.onlight .r{color:#303E55}.nav.glass.onlight ul a:hover{color:#0E1420}.nav.glass.onlight .menu{color:#0E1420;border-color:rgba(14,20,32,.2)}
+
+.card .im img,.tph img,.proj .ph img{opacity:0;transition:opacity .6s ease}
+.card .im img.ld,.tph img.ld,.proj .ph img.ld{opacity:1}
+
+/* installers */
+.inst{background:var(--stone)}
+.irow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+.ictas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.it{background:var(--paper);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:8px}
+.it b{font:600 18px/1.3 var(--sans)}.it span{color:#52586A;font-size:15px;line-height:1.5}
+.steps{list-style:none;margin:80px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:1px solid rgba(14,20,32,.18);padding-top:20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--deep);transform:scaleX(var(--f,0));transform-origin:left;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.steps i{font:400 34px/1 var(--serif);font-style:normal;color:var(--deep);margin-bottom:8px}
+.steps b{font:600 17px/1.3 var(--sans)}.steps span{color:#52586A;font-size:15px;line-height:1.5}
+.card .im{background:linear-gradient(180deg,#F4F1EB,#ECE8E0);padding:14px 18px 4px}
+.card .im img{transform-origin:50% 100%}
+@media (max-width:1100px){.irow{grid-template-columns:minmax(0,1fr);gap:40px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+@media (max-width:760px){.igrid,.steps{grid-template-columns:minmax(0,1fr)}}
+.js .it,.js .steps li{opacity:0}
+/* closing scene: the villa's lights come on */
+.endsc{position:relative;height:260vh;background:var(--night)}
+.ends{position:sticky;top:0;height:100vh;overflow:hidden}
+.eimgs{position:absolute;inset:0;transform-origin:62% 60%}
+.eimgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.eon{opacity:0}
+.eshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,32,.55) 0%,rgba(14,20,32,.15) 38%,rgba(14,20,32,0) 55%),linear-gradient(0deg,rgba(14,20,32,.45),rgba(14,20,32,0) 25%)}
+.etxt{position:absolute;left:var(--pad);top:clamp(110px,17vh,190px);max-width:640px}
+.etxt .lab{color:#C9CDD6}
+.eh{font:400 clamp(44px,5.6vw,84px)/1 var(--serif);letter-spacing:-.01em;color:#fff;margin:14px 0 0}
+.e2{color:var(--green)}
+.ectas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.js .e0,.js .e1,.js .e2,.js .ectas{opacity:0}
+@media (max-width:760px){.endsc{height:230vh}.etxt{top:auto;bottom:12vh;transform:none;right:var(--pad)}.eshade{background:linear-gradient(0deg,rgba(14,20,32,.85) 0%,rgba(14,20,32,.4) 45%,rgba(14,20,32,0) 70%)}}
+/* ---------- section motion ---------- */
+.h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.h2 .w>span{display:inline-block}
+.js .h2 .w>span{transform:translateY(110%)}
+.js .card,.js .cert,.js form .f,.js form .btn{opacity:0}
+.proof{position:relative;z-index:2;box-shadow:0 -30px 60px rgba(14,20,32,.25)}
+.make{position:relative;z-index:1}
+.tabs{position:relative}.tab{position:relative;z-index:1}
+.ind{display:none}
+.tabs.slide .ind{display:block;position:absolute;left:0;right:0;top:0;height:56px;border-radius:14px;background:var(--night);transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.tabs.slide .tab[aria-selected=true]{background:transparent}
+.tabs.slide .tab:hover{background:transparent}
+.ustep{display:none;margin-top:18px;height:2px;background:var(--stone);border-radius:2px;overflow:hidden}.ustep i{display:block;height:100%;background:var(--green);transform-origin:left;transform:scaleX(0)}
+.tabs.slide+.ustep,.tabs.slide~.ustep{display:block}
+.panel .ph img{will-change:auto}
+.tph{transform-origin:50% 50%}
+.proj .ph{position:relative}.blind{position:absolute;inset:0;background:var(--paper);transform-origin:50% 0;z-index:1}
+.ogrid{position:relative}
+.oline{position:absolute;left:0;right:0;top:-30px;height:2px;background:var(--green);transform-origin:left;transform:scaleX(0);display:none}
+.off{position:relative}.dot{position:absolute;top:-36px;left:22px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #C9CDD6;transition:background .35s,border-color .35s,transform .35s;display:none}
+.dot.on{background:var(--green);border-color:var(--green);transform:scale(1.15)}
+@media (min-width:1101px){.oline,.dot{display:block}.ogrid{margin-top:96px}}
+@media (prefers-reduced-motion:reduce){.js .h2 .w>span{transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#hero" aria-label="QH Tech home"><img class="logo" src="img/qh-logo.webp" alt="QH Tech" width="64" height="40"></a>
+  <ul><li><a href="#make">Products</a></li><li><a href="#installers">For installers</a></li><li><a href="#projects">Projects</a></li><li><a href="#trust">About</a></li><li><a href="#contact">Support</a></li></ul>
+  <div class="r"><span class="lang">EN ▾</span><a class="btn g" href="#contact">Get a quote</a><a class="btn o menu" href="#make">Menu</a></div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas id="cv" aria-label="Camera moves from the villa to the roof panels, down the cable to the home battery and into its cells"></canvas>
+    <div class="dim" id="dim"></div>
+    <div class="copy" id="copy">
+      <div class="label fade">LiFePO4 battery manufacturer · since 2010</div>
+      <h1><span class="l"><span>Keep the lights on</span></span><span class="l"><span>after the sun</span></span><span class="l"><span>goes down.</span></span></h1>
+      <p class="sub fade">Solar batteries and storage systems built in our own factory, for homes, businesses and installers worldwide.</p>
+      <div class="ctas fade"><a class="btn g" href="#contact">Get a quote <span class="ar">→</span></a><a class="btn o" href="#make">View products</a></div>
+    </div>
+    <div class="nh" id="nh">
+      <div class="label">What we make</div>
+      <h2>From a single cell to a full storage container.</h2>
+      <p>One manufacturer for every scale, so you deal with the factory directly.</p>
+    </div>
+    <div class="load" id="load"><i id="bar"></i></div>
+  </div>
+</section>
+
+<section class="sec light make" id="make">
+  <div class="wrap">
+    <div class="cards">
+      <article class="card"><div class="im"><img src="img/p-cells.webp" alt="LiFePO4 prismatic cells" loading="lazy"></div><h3>Cells</h3><p>Prismatic and cylindrical LiFePO4 cells.</p><a class="go" href="#contact">Explore <span class="ar">→</span></a></article>
+      <article class="card"><div class="im"><img src="img/p-packs.webp" alt="12V LiFePO4 battery pack" loading="lazy"></div><h3>Battery packs</h3><p>12V, 24V, 48V and high-voltage packs.</p><a class="go" href="#contact">Explore <span class="ar">→</span></a></article>
+      <article class="card"><div class="im"><img src="img/p-home.webp" alt="Wall-mounted home battery" loading="lazy"></div><h3>Home storage</h3><p>5–30 kWh systems for solar homes.</p><a class="go" href="#contact">Explore <span class="ar">→</span></a></article>
+      <article class="card"><div class="im"><img src="img/p-bess.webp" alt="Stacked battery storage cabinet" loading="lazy"></div><h3>Commercial &amp; BESS</h3><p>Cabinets and containers for business-scale storage.</p><a class="go" href="#contact">Explore <span class="ar">→</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark proof">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat" data-r><b>2010</b><span>Founded in Guangzhou</span></div>
+      <div class="stat" data-r><b data-count="6">6</b><span>International certifications</span></div>
+      <div class="stat" data-r><b data-count="5">5</b><span>Export regions</span></div>
+      <div class="stat" data-r><b data-count="120">120</b><span>People on the team</span></div>
+    </div>
+    <div class="certs" data-r>Certified to <span class="pill">ISO 9001</span><span class="pill">UL</span><span class="pill">CE</span><span class="pill">RoHS</span><span class="pill">MSDS</span><span class="pill">UN38.3</span></div>
+  </div>
+</section>
+
+<section class="sec white uses" id="uses">
+  <div class="wrap">
+    <div data-r><div class="lab">Where it's used</div><h2 class="h2">Built for every place power matters.</h2></div>
+    <div class="row">
+      <div><div class="tabs" role="tablist" aria-label="Applications" data-r></div><div class="ustep" aria-hidden="true"><i></i></div></div>
+      <div class="panel" data-r>
+        <div class="ph" id="uph"></div>
+        <div class="ptxt" id="utxt" role="tabpanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light inst" id="installers">
+  <div class="wrap">
+    <div class="irow">
+      <div data-r>
+        <div class="lab">For installers &amp; distributors</div><h2 class="h2">Buy direct from the factory.</h2>
+        <p class="lead">Wholesale pricing, custom packs and engineering support for installers and distributors in every region.</p>
+        <div class="ictas"><a class="btn d" href="#contact" data-who="Distributor">Become a distributor <span class="ar">→</span></a><a class="btn od" href="#contact" data-who="Installer">Request datasheets</a></div>
+      </div>
+      <div class="igrid">
+        <div class="it"><b>OEM / ODM</b><span>Your brand and your spec: voltage, capacity, casing and BMS.</span></div>
+        <div class="it"><b>Factory-direct pricing</b><span>Wholesale rates on cells, packs and complete systems.</span></div>
+        <div class="it"><b>Datasheets &amp; test reports</b><span>Spec sheets, certificates and capacity test results on request.</span></div>
+        <div class="it"><b>Engineering support</b><span>25+ battery engineers help with sizing, wiring and inverter pairing.</span></div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><i>01</i><b>Send your spec</b><span>Voltage, capacity, quantity and where it ships.</span></li>
+      <li><i>02</i><b>Quote &amp; sample</b><span>Pricing and a sample unit to test.</span></li>
+      <li><i>03</i><b>Production &amp; testing</b><span>Built and capacity-tested in our Guangzhou factory.</span></li>
+      <li><i>04</i><b>Shipped to you</b><span>UN38.3-certified for transport by air, sea or road.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec dark trust" id="trust">
+  <div class="wrap row">
+    <div>
+      <div data-r><div class="lab">Why trust us</div><h2 class="h2">Tested, certified and built in-house.</h2></div>
+      <div class="pts">
+        <div class="pt" data-r><b>In-house BMS</b><span>Our own battery management, adapting from 5V to 1,500V.</span></div>
+        <div class="pt" data-r><b>25+ battery engineers</b><span>R&amp;D, production and support under one roof.</span></div>
+        <div class="pt" data-r><b>Strict quality control</b><span>Every product checked against international standards.</span></div>
+      </div>
+      <div data-r><div class="tph"><img src="img/test.webp" alt="Battery capacity testing racks" loading="lazy"></div><div class="cap">Capacity testing at the QH factory.</div></div>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<section class="sec light" id="projects">
+  <div class="wrap">
+    <div class="phead" data-r><div><div class="lab">Our work</div><h2 class="h2">Installed and running.</h2><p class="lead">Real systems built with QH batteries.</p></div><a class="btn od" href="#contact">See all projects</a></div>
+    <div class="pgrid">
+      <article class="proj"><div class="ph"><img src="img/proj1.webp" alt="Home battery with inverter on a wall" loading="lazy"></div><h3>Home storage install</h3><p>Wall battery paired with a hybrid inverter.</p></article>
+      <article class="proj"><div class="ph"><img src="img/proj2.webp" alt="Six wall batteries in parallel" loading="lazy"></div><h3>Battery bank</h3><p>Six wall units working in parallel.</p></article>
+      <article class="proj"><div class="ph"><img src="img/proj3.webp" alt="Garage battery system" loading="lazy"></div><h3>Multi-battery system</h3><p>Garage install with stacked packs.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="offices">
+  <div class="wrap">
+    <div data-r><div class="lab">Global</div><h2 class="h2">Local support in 5 countries.</h2><p class="lead">Head office and factory in Guangzhou, with teams and partners close to our customers.</p></div>
+    <div class="ogrid" id="ogrid"><i class="oline" aria-hidden="true"></i></div>
+  </div>
+</section>
+
+<section class="endsc" id="night" aria-label="Closing scene: the villa's lights come on at night">
+  <div class="ends">
+    <div class="eimgs"><img class="eoff" src="img/end-off.webp" alt="" loading="lazy"><img class="eon" src="img/end-on.webp" alt="The villa at night with every light on" loading="lazy"></div>
+    <div class="eshade"></div>
+    <div class="etxt">
+      <div class="lab e0">After the sun goes down</div>
+      <h2 class="eh e1">The grid goes dark.</h2>
+      <h2 class="eh e2">Your home doesn't.</h2>
+      <div class="ectas"><a class="btn g" href="#contact">Get a quote <span class="ar">→</span></a><a class="btn o" href="#make">View products</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark inq" id="contact">
+  <div class="wrap row">
+    <div data-r>
+      <div class="lab">Contact</div><h2 class="h2">Tell us about your project.</h2>
+      <p class="lead">Homeowner, installer or distributor, our team replies by email or WhatsApp.</p>
+      <div class="contact"><div><small>Email</small><a href="mailto:info@lifepo4-energy.com">info@lifepo4-energy.com</a></div><div><small>WhatsApp</small><a href="https://wa.me/8618664768716">+86 186 6476 8716</a></div></div>
+      <a class="btn o" href="https://wa.me/8618664768716">Chat on WhatsApp</a>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" placeholder="Your name"><span class="err"></span></div>
+      <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" placeholder="you@company.com"><span class="err"></span></div>
+      <div class="f"><label for="fc">Country</label><input id="fc" name="country" autocomplete="country-name" placeholder="e.g. Malaysia"><span class="err"></span></div>
+      <div class="f"><label for="fw">I am a…</label><select id="fw" name="who"><option>Homeowner</option><option>Installer</option><option>Distributor</option><option>Business</option></select></div>
+      <div class="f full"><label for="fm">What do you need?</label><textarea id="fm" name="msg" placeholder="e.g. a 10 kWh home system, or 50 units of 48V packs"></textarea><span class="err"></span></div>
+      <button class="btn g" type="submit">Send inquiry <span class="ar">→</span></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <div><img src="img/qh-logo.webp" alt="QH Tech" width="64" height="40"><div>LiFePO4 batteries and energy storage, since 2010.</div></div>
+      <div><h4>Products</h4><a href="#make">Cells</a><a href="#make">Battery packs</a><a href="#make">Home storage</a><a href="#make">Commercial &amp; BESS</a></div>
+      <div><h4>Solutions</h4><a href="#uses">Home solar</a><a href="#uses">RV &amp; marine</a><a href="#uses">Telecom</a><a href="#uses">Forklifts</a></div>
+      <div><h4>Company</h4><a href="#trust">About</a><a href="#projects">Projects</a><a href="#trust">Certifications</a><a href="#offices">Offices</a></div>
+      <div><h4>Contact</h4><a href="mailto:info@lifepo4-energy.com">info@lifepo4-energy.com</a><a href="https://wa.me/8618664768716">WhatsApp</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 Guangzhou QH Technology Co., Ltd.</span><span>Concept by Elijah Opeyemi · not an official QH Tech page</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const N = 361, FW = 1920, FH = 1080;
+const CUM = [0.0,0.00106,0.00214,0.00324,0.00436,0.00551,0.00668,0.00789,0.00912,0.01039,0.0117,0.01304,0.01441,0.0158,0.01722,0.01867,0.02014,0.02164,0.02316,0.0247,0.02627,0.02785,0.02946,0.03108,0.03272,0.03437,0.03604,0.03771,0.0394,0.04109,0.04278,0.04448,0.04617,0.04785,0.04953,0.0512,0.05287,0.05453,0.05618,0.05784,0.0595,0.06117,0.06285,0.06453,0.06622,0.06793,0.06964,0.07137,0.07311,0.07486,0.07662,0.07839,0.08016,0.08193,0.08371,0.08549,0.08727,0.08906,0.09086,0.09268,0.09451,0.09636,0.09825,0.10017,0.10214,0.10417,0.10627,0.10845,0.11072,0.11309,0.11556,0.11816,0.12089,0.12375,0.12675,0.12992,0.13326,0.13677,0.14049,0.14439,0.14852,0.1528,0.15722,0.16176,0.1664,0.17112,0.17593,0.18082,0.18579,0.19081,0.19589,0.201,0.20616,0.21137,0.21661,0.22187,0.22721,0.23265,0.23817,0.24376,0.24944,0.25516,0.26093,0.26676,0.27265,0.27862,0.2847,0.29091,0.29723,0.30355,0.30986,0.31613,0.32225,0.3282,0.33387,0.33918,0.34417,0.34883,0.35316,0.35718,0.36085,0.36416,0.36705,0.36953,0.37169,0.37349,0.37498,0.37629,0.37753,0.37873,0.37998,0.38135,0.3828,0.38438,0.38605,0.38788,0.38992,0.39207,0.39431,0.39674,0.39939,0.40229,0.40535,0.40853,0.41195,0.41557,0.41937,0.42341,0.42766,0.43206,0.43662,0.44129,0.44623,0.45142,0.45686,0.46248,0.46828,0.47428,0.48049,0.48684,0.49336,0.49999,0.5068,0.51367,0.52064,0.52759,0.53452,0.54134,0.54802,0.55447,0.56067,0.56653,0.57212,0.57739,0.58235,0.58698,0.59128,0.59522,0.59896,0.60256,0.60606,0.60947,0.6128,0.6161,0.61944,0.62283,0.62634,0.62994,0.63369,0.63758,0.64163,0.6458,0.65008,0.65433,0.65854,0.66271,0.66681,0.67085,0.67482,0.67869,0.68248,0.68613,0.68965,0.693,0.69621,0.69928,0.7022,0.705,0.70768,0.71025,0.71272,0.71508,0.71732,0.71948,0.72156,0.72358,0.72559,0.72754,0.72948,0.73137,0.7332,0.73497,0.73668,0.73834,0.73996,0.74151,0.74303,0.74451,0.74596,0.74736,0.74871,0.75002,0.75129,0.7525,0.75367,0.75479,0.75586,0.75691,0.75793,0.7589,0.75983,0.76075,0.76163,0.76249,0.76333,0.76417,0.76501,0.76587,0.76671,0.76761,0.76854,0.7695,0.77048,0.77153,0.77263,0.77377,0.77491,0.77613,0.77738,0.77867,0.77996,0.78133,0.78276,0.7842,0.78564,0.78714,0.78866,0.7902,0.79171,0.79328,0.79485,0.79643,0.79796,0.79955,0.80112,0.8027,0.80423,0.80576,0.80732,0.80887,0.81034,0.81184,0.81335,0.81484,0.8163,0.81779,0.81927,0.82076,0.82222,0.82375,0.82527,0.8268,0.82827,0.82975,0.83123,0.83273,0.8342,0.83574,0.83728,0.83883,0.84037,0.84201,0.8437,0.84545,0.84718,0.8491,0.8511,0.8532,0.85537,0.85781,0.86038,0.86309,0.86586,0.86895,0.87219,0.87559,0.87908,0.88288,0.88674,0.89069,0.89462,0.89879,0.903,0.90726,0.91136,0.91554,0.91968,0.92376,0.92758,0.93139,0.93508,0.93865,0.94192,0.94523,0.94844,0.95155,0.95437,0.95719,0.95991,0.96257,0.96504,0.96752,0.96995,0.97233,0.97456,0.97679,0.97896,0.98107,0.98302,0.98493,0.98678,0.98855,0.99015,0.99166,0.9931,0.99446,0.99569,0.99685,0.99797,0.99903,1.0];                       // scroll progress (0–1) at which each frame is reached; spaced by measured camera motion
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = Math.min(innerWidth, innerHeight) < 700;
+const lowMem = (navigator.deviceMemory || 8) <= 8;              // e.g. 8 GB laptops with shared graphics memory
+const BACK = small ? 4 : lowMem ? 6 : 10, AHEAD = small ? 10 : lowMem ? 16 : 24;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d', {alpha: false});
+let moving = false, restT = 0; const settle = {s: 0}; let settleTw = null;
+// phones (tall screens) only ever see a narrow slice of each frame, so they get pre-cropped frames, 4 per file: ~10 MB instead of ~32 MB, same sharpness.
+// The slice follows the camera (villa → panels → cable → battery → cells), so the subject stays centred on a phone.
+const PHONE = innerWidth / innerHeight <= 0.56, K = PHONE ? 4 : 1, PW = 608, NS = Math.ceil(N / K), SH = i => Math.floor(i / K);
+const blobs = new Array(NS), bmp = new Map(), pending = new Set(); let dec = 0;
+let pos = 0, drawn = -1, got = 0;
+const src = j => PHONE ? 'frames-m/' + String(j).padStart(2, '0') + '.webp' : 'frames/' + String(j).padStart(3, '0') + '.webp';
+
+function size(){ const fit = Math.max(innerWidth / FW, innerHeight / FH), d = Math.max(1, Math.min(devicePixelRatio || 1, 2, 1 / fit)); /* never draw bigger than the 1080p source */ cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); drawn = -1; render(); }
+function frameAt(p){ // progress → fractional frame
+  if (p <= 0) return 0; if (p >= 1) return N - 1;
+  let lo = 0, hi = N - 1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (CUM[m] <= p) lo = m; else hi = m; }
+  return lo + (p - CUM[lo]) / (CUM[hi] - CUM[lo]);
+}
+function best(i){                          // nearest frame that is ready to draw, anywhere in the sequence
+  if (bmp.has(i)) return i; let bi = -1, bd = 1e9;
+  for (const k of bmp.keys()) { const d = Math.abs(k - i); if (d < bd) { bd = d; bi = k; } }
+  return bi;
+}
+function paint(b, a){
+  const W = cv.width, H = cv.height, s = Math.max(W / FW, H / FH), w = FW * s, h = FH * s, fx = W / H < 1 ? .6 : .5;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = a;
+  if (!PHONE) ctx.drawImage(b, (W - w) * fx, (H - h) / 2, w, h);
+  else { const t = Math.max(H / FH, W / PW); ctx.drawImage(b, (W - PW * t) / 2, (H - FH * t) / 2, PW * t, FH * t); }
+  ctx.globalAlpha = 1;
+}
+let shown = -1;                               // the frame currently on screen is never thrown away
+function render(){
+  // moving: blend the two neighbouring frames. Resting: the nearest exact frame fades in on top (no snap).
+  const k = Math.floor(pos), t = pos - k, near = t < .5 ? k : k + 1, key = Math.round(pos * 50) * 100 + Math.round(settle.s * 99);
+  const a = best(k); if (a < 0) return;
+  if (key === drawn && a === k) return; drawn = a === k ? key : -1;
+  if (a !== k) {                                // still downloading here: cross-fade between the nearest ready frames
+    let lo = -1, hi = -1; for (const i of bmp.keys()) { if (i <= pos && i > lo) lo = i; if (i >= pos && (hi < 0 || i < hi)) hi = i; }
+    if (lo >= 0 && hi > lo && hi - lo <= 24) { shown = lo; paint(bmp.get(lo), 1); paint(bmp.get(hi), (pos - lo) / (hi - lo)); return; }
+  }
+  shown = a; paint(bmp.get(a), 1);
+  if (a === k && t > .02 && bmp.has(k + 1)) paint(bmp.get(k + 1), t);
+  if (settle.s > .01 && t > .02 && bmp.has(near)) paint(bmp.get(near), settle.s);
+}
+function manage(){
+  const c = Math.round(pos);
+  // if nothing near the scroll position is ready yet, unpack the closest downloaded frame first
+  if (!bmp.has(c)) { let bi = -1, bd = 1e9; for (let i = Math.max(0, c - 40); i <= Math.min(N - 1, c + 40); i++) if (blobs[SH(i)] && Math.abs(i - c) < bd) { bd = Math.abs(i - c); bi = i; } if (bi >= 0) want(bi, true); }
+  for (let i = c; i <= Math.min(N - 1, c + AHEAD); i++) want(i);
+  for (let i = c - 1; i >= Math.max(0, c - BACK); i--) want(i);
+  for (const [i, b] of bmp) if (i !== shown && (i < c - BACK - 12 || i > c + AHEAD + 12)) { b.close(); bmp.delete(i); }
+}
+function want(i, urgent){
+  const sh = SH(i);
+  if (bmp.has(i) || pending.has(i) || !blobs[sh] || (dec > 2 && !urgent)) return;
+  const ids = []; for (let j = sh * K; j < Math.min(N, sh * K + K); j++) if (!bmp.has(j) && !pending.has(j)) { pending.add(j); ids.push(j); }
+  dec++;
+  createImageBitmap(blobs[sh]).then(async full => {
+    const c = Math.round(pos);
+    for (const j of ids) { pending.delete(j); if (j !== shown && (j < c - BACK - 40 || j > c + AHEAD + 40)) continue;
+      bmp.set(j, K === 1 ? full : await createImageBitmap(full, (j % K) * PW, 0, PW, FH)); }
+    if (K > 1 || !bmp.has(ids[0])) full.close();
+    dec--; drawn = -1; render(); manage();
+  }).catch(() => { dec--; ids.forEach(j => pending.delete(j)); });
+}
+// Download order: a rough pass over the whole move first (every 16th, 8th, 4th, 2nd frame), then the rest —
+// and whatever is just ahead of the reader always jumps the queue. The scroll works early, then gets finer.
+const order = []; { const seen = new Uint8Array(NS); for (const step of [16, 8, 4, 2, 1].map(x => Math.max(1, x / K))) for (let i = 0; i < NS; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); } }
+const asked = new Uint8Array(NS); let oi = 0;
+function pickNext(){
+  const c = SH(Math.round(pos)), A = Math.ceil((AHEAD + 8) / K);
+  for (let d = 0; d <= A; d++) { for (const i of [c + d, c - d]) if (i >= 0 && i < NS && !asked[i]) return i; }
+  while (oi < NS && asked[order[oi]]) oi++;
+  return oi < NS ? order[oi] : -1;
+}
+async function loadAll(){
+  const bar = document.getElementById('bar');
+  const get = async i => { asked[i] = 1; for (let tries = 0; tries < 3 && !blobs[i]; tries++) { try { const r = await fetch(src(i)); if (r.ok) blobs[i] = await r.blob(); } catch(e) {} }
+    got++; bar.style.width = (got / NS * 100) + '%'; if (Math.abs(i * K - pos) < AHEAD + 8 + K) manage(); };
+  await get(0); size(); manage();
+  // section photos are small (~1 MB in all): fetch them now, ahead of the hero frames, so they're ready when the reader gets there
+  document.querySelectorAll('.sec img').forEach(im => { im.loading = 'eager'; im.fetchPriority = 'high'; });
+  // stop downloading hero frames while the hero is off screen, so the sections get the whole connection
+  let heroOn = true; const wake = [];
+  new IntersectionObserver(e => { heroOn = e[0].isIntersecting; if (heroOn) wake.splice(0).forEach(f => f()); }, {rootMargin: '600px 0px'}).observe(document.getElementById('hero'));
+  const worker = async () => { for (let i = pickNext(); i >= 0; i = pickNext()) { while (!heroOn) await new Promise(r => wake.push(r)); await get(i); } };
+  await Promise.all(Array.from({length: 6}, worker));
+  document.getElementById('load').style.opacity = 0;
+}
+addEventListener('resize', size);
+loadAll();
+
+document.querySelectorAll('.card .im img,.tph img,.proj .ph img').forEach(im => { const on = () => im.classList.add('ld'); im.complete && im.naturalWidth ? on() : (im.addEventListener('load', on), im.addEventListener('error', on)); });
+if (!window.gsap) { document.querySelectorAll('.fade,.nav').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); }
+else {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = (!reduce && window.Lenis) ? new Lenis({lerp: .1}) : null;
+  if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); lenis.stop(); }
+  const st = {p: 0};
+  const rest = () => { moving = false; settleTw && settleTw.kill(); settleTw = gsap.to(settle, {s: 1, duration: .35, ease: 'sine.out', onUpdate: () => render()}); };
+  const update = () => { const f = frameAt(st.p); if (Math.abs(f - pos) > .001) { pos = f;
+      if (!moving) { moving = true; settleTw && settleTw.kill(); settleTw = gsap.to(settle, {s: 0, duration: .18, ease: 'sine.in'}); }
+      clearTimeout(restT); restT = setTimeout(rest, 160); render(); manage(); } };
+  // CHAPTERS: one flick of the wheel (or swipe) plays the camera to the next stop at its own, eased pace — like a video.
+  // Stops: villa → solar panel → home battery → cells → "What we make". Free scrubbing is kept as the other mode.
+  let mode = 'chapters', playing = false;
+  const CH = [0, CUM[120] * .86, CUM[240] * .86, .86, 1], CD = [3.0, 3.0, 3.0, 1.3];
+  const easeIO = t => -(Math.cos(Math.PI * t) - 1) / 2;
+  function chapters(trig){
+    const prog = () => (scrollY - trig.start) / (trig.end - trig.start);
+    const inHero = () => scrollY >= trig.start - 2 && scrollY <= trig.end + 2;
+    const target = dir => { const p = prog();
+      if (dir > 0) { const k = CH.findIndex(c => c > p + .003); return k < 0 ? -1 : k; }
+      for (let k = CH.length - 1; k >= 0; k--) if (CH[k] < p - .003) return k; return -1; };
+    const go = dir => {
+      if (mode !== 'chapters' || !lenis || !inHero()) return false;
+      if (playing) return true;
+      const k = target(dir); if (k < 0) return false;
+      const p = prog(), seg = dir > 0 ? k - 1 : k, span = CH[seg + 1] - CH[seg];
+      const d = Math.max(.7, CD[seg] * Math.min(1, Math.abs(CH[k] - p) / span));
+      playing = true; lenis.stop();
+      lenis.scrollTo(trig.start + CH[k] * (trig.end - trig.start), {duration: d, easing: easeIO, force: true, lock: true, onComplete: () => { playing = false; lenis.start(); }});
+      return true;
+    };
+    addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 3) return; if (go(Math.sign(e.deltaY))) e.preventDefault(); }, {passive: false});
+    let ty = null, fired = false;
+    addEventListener('touchstart', e => { ty = e.touches[0].clientY; fired = false; }, {passive: true});
+    addEventListener('touchmove', e => { if (ty === null || mode !== 'chapters' || !inHero()) return; const dy = ty - e.touches[0].clientY;
+      if (playing || fired) { e.preventDefault(); return; }
+      if (Math.abs(dy) > 18) { if (go(Math.sign(dy))) { fired = true; e.preventDefault(); } } else if (target(Math.sign(dy) || 1) >= 0) e.preventDefault(); }, {passive: false});
+    addEventListener('keydown', e => { const d = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0; if (d && go(d)) e.preventDefault(); });
+  }
+  const buildScroll = () => {
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '#hero', start: 'top top', end: '+=550%', pin: true, scrub: .5, anticipatePin: 1}});
+    tl.to(st, {p: 1, duration: .86, onUpdate: update}, 0)
+      .to('#copy', {y: -50, opacity: 0, duration: .06, ease: 'sine.in'}, 0)
+      .to('#dim', {opacity: .55, duration: .08, ease: 'sine.inOut'}, .84)
+      .to('#nh', {opacity: 1, y: 0, duration: .09, ease: 'power2.out'}, .87)
+      .to({}, {duration: .04}, .96);
+    chapters(tl.scrollTrigger);
+    window.buildSections && window.buildSections(lenis);   // section motion is built after the hero pin so their positions line up
+    ScrollTrigger.refresh();                 // re-measure the sections below now that the hero is pinned
+  };
+  if (reduce) { gsap.set(['.fade', '.nav', 'h1 .l>span'], {clearProps: 'all'}); }
+  else {
+    const intro = gsap.timeline({defaults: {ease: 'power3.out'}, onComplete: () => { buildScroll(); lenis && lenis.start(); }});
+    intro.fromTo(cv, {scale: 1.06}, {scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform'}, 0)
+      .to('h1 .l>span', {y: 0, duration: 1.1, stagger: .12}, .25)
+      .to('.copy .label', {opacity: 1, y: 0, duration: .8}, .2)
+      .to('.copy .sub, .copy .ctas', {opacity: 1, y: 0, duration: .8, stagger: .1}, .75)
+      .to('#nav', {opacity: 1, y: 0, duration: .8}, .7)
+  }
+}
+
+// ---------- sections below the hero ----------
+const USES = [
+  ['Home solar', 'u-home', 'Home solar storage', 'Store what your panels make by day and use it all night. Safe LiFePO4 chemistry, built to last.', ['5–30 kWh systems', '10+ year warranty', 'Works with most inverter brands']],
+  ['Commercial & industrial', 'u-commercial', 'Commercial & industrial storage', 'Battery cabinets and containers that store solar or off-peak power for factories, shops and offices.', ['Cabinets & containers', 'High-voltage systems', 'OEM / ODM']],
+  ['RV & marine', 'u-rv', 'RV & marine batteries', 'Light, deep-cycle LiFePO4 packs that run lights, fridges and electronics off-grid.', ['12V & 24V packs', 'Lighter than lead-acid', 'Deep-cycle']],
+  ['Telecom towers', 'u-telecom', 'Telecom tower power', 'Backup and off-grid power for remote sites, paired with solar.', ['48V packs', 'Solar-ready', 'Remote sites']],
+  ['Forklifts', 'u-forklift', 'Forklift batteries', 'Lithium packs for electric forklifts: faster charging and no watering.', ['Fast charging', 'Low maintenance', 'Custom sizes']],
+  ['Data centres', 'u-datacentre', 'Data centre backup', 'Battery backup that keeps servers running through power cuts.', ['UPS backup', 'High-voltage racks', 'BMS monitoring']]
+];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs = document.querySelector('.tabs'), uph = document.getElementById('uph'), utxt = document.getElementById('utxt');
+tabs.innerHTML = '<i class="ind" aria-hidden="true"></i>' + USES.map((u, i) => `<button class="tab" role="tab" id="t${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(u[0])}</button>`).join('');
+uph.innerHTML = USES.map((u, i) => `<img src="img/${u[1]}.webp" alt="${esc(u[2])}" class="${i === 0 ? 'on' : ''}" ${i ? 'loading="lazy"' : ''}>`).join('');
+let curUse = -1;
+function showUse(i, focus){
+  if (i === curUse) return; curUse = i;
+  const u = USES[i];
+  tabEls().forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; if (k === i && focus) t.focus(); });
+  uph.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === i));
+  const ind = tabs.querySelector('.ind'), tb = tabEls()[i]; if (ind && tb) ind.style.transform = `translateY(${tb.offsetTop}px)`;
+  utxt.style.opacity = 0;
+  setTimeout(() => { utxt.setAttribute('aria-labelledby', 't' + i); utxt.innerHTML = `<h3>${esc(u[2])}</h3><p>${esc(u[3])}</p><div class="chips">${u[4].map(c => `<span>${esc(c)}</span>`).join('')}</div><a class="go" href="#contact">Get a quote for this <span class="ar">→</span></a>`; utxt.style.opacity = 1; }, utxt.innerHTML ? 180 : 0);
+}
+const tabEls = () => [...tabs.querySelectorAll('.tab')];
+let goUse = i => showUse(i);   // replaced by a scroll jump when the section is pinned
+tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) goUse(tabEls().indexOf(t)); });
+tabs.addEventListener('keydown', e => { const cur = tabEls().findIndex(t => t.getAttribute('aria-selected') === 'true'); const n = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (n) { e.preventDefault(); const k = (cur + n + USES.length) % USES.length; goUse(k); tabEls()[k].focus(); } });
+showUse(0);
+
+const CERTS = [['ISO 9001', 'Quality management system.'], ['UL', 'North American safety standard.'], ['CE', 'Meets EU safety requirements.'], ['RoHS', 'Free of restricted hazardous substances.'], ['MSDS', 'Material safety data for handling.'], ['UN38.3', 'Safe for transport by air, sea and road.']];
+document.getElementById('cgrid').innerHTML = CERTS.map(c => `<div class="cert"><div class="lab">Certificate</div><b>${esc(c[0])}</b><span>${esc(c[1])}</span><a class="go" href="#contact">View certificate <span class="ar">→</span></a></div>`).join('');
+const OFFICES = [['China', 'Guangzhou', 'Head office & factory · OEM / ODM'], ['Australia', 'Sydney', 'Melbourne and Brisbane branches'], ['Malaysia', 'Sunton Power Sdn. Bhd.', 'Local partner for Malaysia'], ['Poland', 'Warsaw', 'European office'], ['Zimbabwe', 'Regional support', 'Contact by email']];
+document.getElementById('ogrid').insertAdjacentHTML('beforeend', OFFICES.map(o => `<div class="off" data-r><i class="dot"></i><b>${esc(o[0])}</b><strong>${esc(o[1])}</strong><span>${esc(o[2])}</span><a class="go" href="#contact">Contact <span class="ar">→</span></a></div>`).join(''));
+
+
+// ---------- section motion (built once the hero is pinned) ----------
+// split section headings into words so each word can rise out of a mask, like the hero headline
+document.querySelectorAll('.sec .h2').forEach(h => { h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${esc(w)}</span></span>`).join(' '); });
+window.buildSections = lenis => {
+  const E = 'power3.out', once = (el, fn, start = 'top 85%') => ScrollTrigger.create({trigger: el, start, once: true, onEnter: fn});
+  // headings: words rise one after another
+  document.querySelectorAll('.sec .h2').forEach(h => once(h, () => gsap.to(h.querySelectorAll('.w>span'), {y: 0, duration: 1, ease: E, stagger: .05})));
+  // 02 products: cards rise from different depths, photos settle from a slight zoom
+  const cards = gsap.utils.toArray('.card');
+  once('.cards', () => {
+    cards.forEach((c, i) => {
+      gsap.fromTo(c, {opacity: 0, y: 90 + i * 40}, {opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', delay: i * .1});
+      gsap.fromTo(c.querySelector('img'), {scale: 1.14}, {scale: 1, duration: 1.6, ease: 'power2.out', delay: i * .1});
+    });
+  }, 'top 88%');
+  // 03 stats: the dark strip slides up over the products like a curtain; products sink back a little
+  const make = document.querySelector('.make'), proof = document.querySelector('.proof');
+  ScrollTrigger.create({trigger: make, start: 'bottom bottom', endTrigger: proof, end: 'bottom bottom', pin: true, pinSpacing: false});
+  gsap.to('.make .wrap', {scale: .94, opacity: .45, ease: 'none', scrollTrigger: {trigger: proof, start: 'top bottom', end: 'bottom bottom', scrub: true}});
+  // 04 where it's used: on wide screens the section holds while you scroll through the six uses
+  const row = document.querySelector('.uses .row'), imgs = [...uph.querySelectorAll('img')], bar = document.querySelector('.ustep i');
+  const zoom = imgs.map(im => ({x: gsap.quickSetter(im, 'scaleX'), y: gsap.quickSetter(im, 'scaleY')}));
+  ScrollTrigger.matchMedia({
+    '(min-width: 1101px)': () => {
+      if (row.offsetHeight + 130 > innerHeight) return;          // too short a screen to hold it: tabs stay click-only
+      tabs.classList.add('slide'); showUse(curUse < 0 ? 0 : curUse); { const ind = tabs.querySelector('.ind'), tb = tabEls()[curUse]; ind.style.transform = `translateY(${tb.offsetTop}px)`; }
+      const st = ScrollTrigger.create({trigger: row, start: 'top 108px', end: '+=' + Math.round(innerHeight * 2.6), pin: true, anticipatePin: 1,
+        onUpdate: self => { const p = self.progress * USES.length, i = Math.min(USES.length - 1, Math.floor(p)), t = Math.min(1, p - i);
+          showUse(i); const z = 1.08 - .08 * t; zoom[i].x(z); zoom[i].y(z); bar.style.transform = `scaleX(${self.progress})`; }});
+      goUse = i => { const y = st.start + (i + .5) / USES.length * (st.end - st.start); lenis ? lenis.scrollTo(y, {duration: 1.1}) : scrollTo(0, y); };
+      return () => { tabs.classList.remove('slide'); goUse = i => showUse(i); imgs.forEach(im => gsap.set(im, {clearProps: 'transform'})); };
+    }
+  });
+  // installers: the four offers rise in, then the ordering steps fill in one after another
+  once('.igrid', () => gsap.fromTo('.it', {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: .9, ease: E, stagger: .08}));
+  once('.steps', () => gsap.utils.toArray('.steps li').forEach((li, i) => {
+    gsap.fromTo(li, {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: .8, ease: E, delay: i * .18});
+    setTimeout(() => li.style.setProperty('--f', 1), 150 + i * 180);
+  }), 'top 88%');
+  // 05 trust: certificates are dealt in one by one with a slight flip; the factory photo opens up
+  once('#cgrid', () => gsap.fromTo('.cert', {opacity: 0, y: 50, rotationX: -35, transformPerspective: 900, transformOrigin: '50% 0%'}, {opacity: 1, y: 0, rotationX: 0, duration: 1, ease: E, stagger: .1, clearProps: 'transform'}));
+  const tph = document.querySelector('.tph');
+  gsap.fromTo(tph, {scale: .82}, {scale: 1, ease: 'none', scrollTrigger: {trigger: tph, start: 'top bottom', end: 'center 55%', scrub: .6}});
+  gsap.fromTo(tph.querySelector('img'), {scale: 1.3}, {scale: 1, ease: 'none', scrollTrigger: {trigger: tph, start: 'top bottom', end: 'center 55%', scrub: .6}});
+  // 06 projects: each photo opens upward like a blind lifting
+  const projs = gsap.utils.toArray('.proj');
+  projs.forEach(pj => pj.querySelector('.ph').insertAdjacentHTML('afterbegin', '<i class="blind"></i>'));
+  gsap.set(projs.map(pj => pj.querySelectorAll('h3,p')), {opacity: 0, y: 16});
+  once('.pgrid', () => projs.forEach((pj, i) => {
+    gsap.to(pj.querySelector('.blind'), {scaleY: 0, duration: 1.2, ease: 'power3.inOut', delay: i * .15});
+    gsap.fromTo(pj.querySelector('img'), {scale: 1.18}, {scale: 1, duration: 1.6, ease: 'power2.out', delay: i * .15});
+    gsap.to(pj.querySelectorAll('h3,p'), {opacity: 1, y: 0, duration: .8, ease: E, delay: .5 + i * .15, stagger: .06});
+  }));
+  // 07 offices: a green line draws across the five countries; each dot lights as the line reaches it
+  const dots = [...document.querySelectorAll('#ogrid .dot')], og = document.getElementById('ogrid');
+  gsap.to('.oline', {scaleX: 1, ease: 'none', scrollTrigger: {trigger: og, start: 'top 78%', end: 'top 38%', scrub: .5,
+    onUpdate: self => { const w = og.offsetWidth; dots.forEach(d => d.classList.toggle('on', self.progress * w >= d.parentNode.offsetLeft + 22)); }}});
+  // closing scene: the house sits dark, then its lights flicker on as you scroll
+  gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '.endsc', start: 'top top', end: 'bottom bottom', scrub: .6}})
+    .fromTo('.eimgs', {scale: 1.12}, {scale: 1, duration: 1}, 0)
+    .fromTo('.e0, .e1', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .12, stagger: .03, ease: 'power2.out'}, .04)
+    .to('.eon', {keyframes: [{opacity: .45, duration: .03}, {opacity: .12, duration: .025}, {opacity: .7, duration: .03}, {opacity: .5, duration: .02}, {opacity: 1, duration: .09}]}, .34)
+    .fromTo('.e2', {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .12, ease: 'power2.out'}, .5)
+    .fromTo('.ectas', {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: .1, ease: 'power2.out'}, .62);
+  // 08 contact: the form fields rise one after another
+  once('#form', () => gsap.fromTo('#form .f, #form .btn', {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: .8, ease: E, stagger: .07}), 'top 80%');
+};
+
+document.querySelectorAll('[data-who]').forEach(a => a.addEventListener('click', () => { const sel = document.getElementById('fw'); if (sel) sel.value = a.dataset.who; }));
+// form: checked on the page; a concept page has nowhere to send to, so it shows the thank-you state
+const form = document.getElementById('form');
+form.addEventListener('submit', e => {
+  e.preventDefault(); let ok = true;
+  const need = [['fn', v => v.trim().length > 1, 'Please add your name.'], ['fe', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), 'Please add a valid email.'], ['fc', v => v.trim().length > 1, 'Which country are you in?'], ['fm', v => v.trim().length > 4, 'Tell us a little about what you need.']];
+  for (const [id, test, msg] of need) { const el = document.getElementById(id), err = el.parentNode.querySelector('.err'); const good = test(el.value); err.textContent = good ? '' : msg; el.setAttribute('aria-invalid', !good); if (!good && ok) { el.focus(); ok = false; } }
+  if (!ok) return;
+  const name = document.getElementById('fn').value.trim().split(' ')[0];
+  form.innerHTML = `<div class="done" role="status"><b>Thank you, ${esc(name)}.</b><span>Our team will reply by email or WhatsApp. (Concept page: nothing was actually sent.)</span></div>`;
+});
+
+// quiet reveals + one-time counters
+if (window.gsap && !reduce) {
+  ScrollTrigger.batch('[data-r]', {start: 'top 88%', once: true, onEnter: els => gsap.to(els, {opacity: 1, y: 0, duration: .8, ease: 'power2.out', stagger: .08, overwrite: true})});
+  document.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count, o = {v: 0}; el.textContent = '0';
+    ScrollTrigger.create({trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, {v: n, duration: 1.4, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v)})}); });
+  document.querySelectorAll('.proj .ph img').forEach(im => gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: 'none', scrollTrigger: {trigger: im.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}}));
+} else { document.documentElement.classList.remove('js'); }
+}
+</script>
+<script>
+(()=>{const n=document.getElementById('nav');n.classList.add('glass');
+const light=[...document.querySelectorAll('.sec.light,.sec.white')];
+const chk=()=>{const y=40;n.classList.toggle('onlight',light.some(e=>{const r=e.getBoundingClientRect();return r.top<=y&&r.bottom>=y;}));};
+addEventListener('scroll',chk,{passive:true});chk();})();
+</script>
+</body>
+</html>
